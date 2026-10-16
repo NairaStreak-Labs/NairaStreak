@@ -2766,15 +2766,15 @@
   }
 </style>
 <link rel="stylesheet" href="stabilize.css">
+<link rel="stylesheet" href="landing-story.css">
 </head>
 <body>
 
 <!-- ==========================================================================
      VIEW 1: INTERACTIVE SCROLLYTELLING LANDING PAGE
      ========================================================================== -->
-<div id="landingView" class="view-container">
-  <div class="landing-wrapper">
-    <!-- Top Fixed Brand Navigation -->
+<main id="landingView" class="view-container landing-story">
+<div class="landing-wrapper">
     <nav class="landing-nav" aria-label="Main Navigation">
       <a href="#landing" class="landing-logo" aria-label="NairaStreak Home">
         <div class="landing-logo-mark">
@@ -2794,174 +2794,78 @@
       </div>
     </nav>
 
-    <!-- Scroll Progress Journey Track & Story Checkpoints -->
-    <div class="scroll-progress-line" id="scrollProgressLine"></div>
-    <div class="scroll-story-pills" id="storyPills" aria-hidden="true">
-      <span class="story-pill active" id="pillGoal">Goal</span>
-      <span class="story-pill" id="pillBreakdown">Plan</span>
-      <span class="story-pill" id="pillStreak">Streak</span>
-      <span class="story-pill" id="pillProgress">Progress</span>
-      <span class="story-pill" id="pillSim">Simulator</span>
-      <span class="story-pill" id="pillDone">100%</span>
-    </div>
 
-    <!-- 1. HERO SECTION: THE BIG NUMBER -->
-    <header class="story-section hero-section" id="heroSection">
-      <div class="hero-tag"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg> The Savings Consistency Engine</div>
-      <h1 class="hero-headline">You said you'd start saving.</h1>
-      <div class="hero-big-number tabular" id="heroTargetDisplay">₦500,000</div>
-      <p class="hero-thesis">
-        <strong>₦500,000 can feel impossible</strong> when you look at it all at once.<br>
-        The number is not the plan. NairaStreak turns an intimidating target into daily actions you can actually sustain.
-      </p>
-      <div class="hero-actions">
-        <button class="btn-primary" id="heroStartBtn">Start Your First Streak →</button>
-        <a href="#breakdownSection" class="btn-secondary" id="heroLearnBtn">See how it works ↓</a>
-      </div>
-    </header>
-
-    <!-- 2. THE PROBLEM SECTION -->
-    <section class="story-section" id="problemSection" aria-labelledby="problemTitle">
-      <span class="section-eyebrow">The Psychological Trap</span>
-      <h2 class="section-title" id="problemTitle">Why large savings goals usually break down</h2>
-      <p class="section-lead">The challenge isn't wanting to save. It's the psychological friction of big, distant numbers.</p>
-      <div class="problem-grid">
-        <div class="problem-card">
-          <div class="problem-icon">⏳</div>
-          <h3>The Distance Illusion</h3>
-          <p>When your deadline is months away, procrastinating today feels harmless. But lost days accumulate into an unreachable scramble.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18M5 9h14M7 13h10M9 17h6M11 21h2"/></svg></div>
-          <h3>The Lump-Sum Shock</h3>
-          <p>Waiting for a giant financial windfall leaves you stranded with ₦0 saved. Intimidation paralyzes action.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 10h12v11H6Zm2 0V6a4 4 0 0 1 8 0v4"/></svg></div>
-          <h3>The Out-of-Sight Black Hole</h3>
-          <p>Traditional bank accounts hide your progress. Without visible streaks, your daily discipline lacks positive reinforcement.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SCROLL TRANSFORMATION: BREAK THE GOAL DOWN -->
-    <section class="story-section" id="breakdownSection" aria-labelledby="breakdownTitle">
-      <div class="scrolly-container">
-        <div class="scrolly-sticky-col">
-          <span class="section-eyebrow">Step 1 · The Transformation</span>
-          <h2 class="section-title" id="breakdownTitle">Disassemble the mountain into a single step</h2>
-          <p class="section-lead">
-            When you decompose ₦500,000 over 12 months, the fear evaporates. You don't need a fortune today. You only need today's small action.
-          </p>
-          <div class="conclusion-banner">
-            <p>“You don't need ₦500,000 today. You need today's step.”</p>
-            <span>Small commitments compound into life-changing milestones.</span>
-          </div>
-        </div>
-        <div class="breakdown-ladder">
-          <div class="ladder-step" id="ladderStepTotal">
-            <div class="ladder-info">
-              <h4>Total Target</h4>
-              <p>The annual mountain</p>
-            </div>
-            <div class="ladder-amount tabular">₦500,000</div>
-          </div>
-          <div class="ladder-step" id="ladderStepMonth">
-            <div class="ladder-info">
-              <h4>Per Month</h4>
-              <p>12 monthly deposits</p>
-            </div>
-            <div class="ladder-amount tabular">₦41,667</div>
-          </div>
-          <div class="ladder-step" id="ladderStepWeek">
-            <div class="ladder-info">
-              <h4>Per Week</h4>
-              <p>52 weekly milestones</p>
-            </div>
-            <div class="ladder-amount tabular">₦9,615</div>
-          </div>
-          <div class="ladder-step highlight" id="ladderStepDay">
-            <div class="ladder-info">
-              <h4>Today's Action</h4>
-              <p>About the cost of a modest lunch</p>
-            </div>
-            <div class="ladder-amount tabular">₦1,370</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. THE STREAK STORY -->
-    <section class="story-section" id="streakSection" aria-labelledby="streakTitle">
-      <div style="text-align: center; margin-bottom: 32px;">
-        <span class="section-eyebrow">Step 2 · Consistency Compounds</span>
-        <h2 class="section-title" id="streakTitle">Big goals are built by showing up again</h2>
-        <p class="section-lead" style="margin: 0 auto;">
-          One deposit is a start. Two is an intention. Seven in a row is an unbroken streak.
-        </p>
-      </div>
-      <div class="streak-interactive-box">
-        <div class="streak-flame-meter" id="streakFlameIcon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c1 5 7 7 7 12a7 7 0 0 1-14 0c0-3 2-5 3-7 0 4 4 4 4-5Z"/></svg></div>
-        <div class="streak-badge-hero" id="streakDaysCount">7 DAY UNBROKEN STREAK</div>
-        <div class="streak-week-track">
-          <div class="streak-day-node active"><span class="streak-day-name">Mon</span><div class="streak-day-check"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div></div>
-          <div class="streak-day-node active"><span class="streak-day-name">Tue</span><div class="streak-day-check"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div></div>
-          <div class="streak-day-node active"><span class="streak-day-name">Wed</span><div class="streak-day-check"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div></div>
-          <div class="streak-day-node active"><span class="streak-day-name">Thu</span><div class="streak-day-check"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div></div>
-          <div class="streak-day-node active"><span class="streak-day-name">Fri</span><div class="streak-day-check"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div></div>
-          <div class="streak-day-node active"><span class="streak-day-name">Sat</span><div class="streak-day-check"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div></div>
-          <div class="streak-day-node active"><span class="streak-day-name">Sun</span><div class="streak-day-check"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></div></div>
-        </div>
-        <p style="font-size: 14px; color: var(--muted); max-width: 440px; margin: 0 auto;">
-          NairaStreak tracks your streak every calendar day. When you log your saving, the streak stays alive.
-        </p>
-      </div>
-    </section>
-
-    <!-- 5. SCROLL-BASED PROGRESS STORY -->
-    <section class="story-section" id="progressSection" aria-labelledby="progressTitle">
-      <span class="section-eyebrow">Step 3 · Progress in Motion</span>
-      <h2 class="section-title" id="progressTitle">Watch the target surrender to consistency</h2>
-      <p class="section-lead">
-        As the days tick over, your streak pulls the progress bar forward. Milestone celebrations mark every quarter of the journey.
-      </p>
-      <div class="progress-journey-box">
-        <div class="progress-journey-metrics">
-          <div>
-            <span style="font-size: 13px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Amount Saved</span>
-            <div class="journey-current tabular" id="journeySavedCounter">₦375,000</div>
-          </div>
-          <div style="text-align: right;">
-            <span style="font-size: 13px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Progress</span>
-            <div style="font-size: 28px; font-weight: 800; color: var(--green-dark);" id="journeyPctCounter">75%</div>
-          </div>
-        </div>
-        <div class="journey-track-bar">
-          <div class="journey-fill-bar" id="journeyFillBar" style="width: 75%;"></div>
-        </div>
-        <div class="milestones-track">
-          <div class="milestone-pill unlocked"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V11C4 11 3 6 3 3c7 0 9 3 9 8 0-6 3-8 9-8 0 7-3 8-9 8"/></svg> 25% · ₦125k</div>
-          <div class="milestone-pill unlocked"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 2-9 12h7l-1 8 10-13h-8Z"/></svg> 50% · ₦250k</div>
-          <div class="milestone-pill unlocked"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg> 75% · ₦375k</div>
-          <div class="milestone-pill" id="milestone100"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3v4a4 4 0 0 0 4 4m10-8h4v4a4 4 0 0 1-4 4m-5 2v6m-5 0h10"/></svg> 100% · ₦500k</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. INTERACTIVE SAVINGS SIMULATOR -->
-    <section class="story-section" id="simulatorSection" aria-labelledby="simTitle">
-      <span class="section-eyebrow">Interactive Simulator</span>
-      <h2 class="section-title" id="simTitle">Test your own savings goal right now</h2>
-      <p class="section-lead">Pick an amount and target date. Calculate your custom streak requirements instantly without creating an account.</p>
+<div class="story-progress" id="scrollProgressLine" aria-hidden="true"></div>
+<div id="storyPills" hidden aria-hidden="true"><span id="pillGoal"></span><span id="pillBreakdown"></span><span id="pillStreak"></span><span id="pillProgress"></span><span id="pillSim"></span><span id="pillDone"></span></div>
+<div class="story-arc">
+<header id="heroSection" class="story-intro">
+<h1>Make room for<br>a little <em>progress.</em></h1>
+<p>NairaStreak turns your savings goal into a daily plan you can track.</p>
+<button type="button" class="story-primary" id="heroStartBtn"><span class="story-button-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>Create my savings goal</button>
+<a class="story-learn" href="#breakdownSection" id="heroLearnBtn">See how it works <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+</header>
+<figure class="story-visual">
+<div class="scene-backdrop" aria-hidden="true"></div>
+<svg class="vault-house" viewBox="0 0 900 640" role="img" aria-labelledby="vaultTitle vaultDescription" width="900" height="640">
+<title id="vaultTitle">Example: a savings goal built one day at a time</title>
+<desc id="vaultDescription">An isometric forest-green vault-house with seven windows. A gold window represents a day with a logged saving. This is an illustration, not a place where money is held.</desc>
+<defs>
+<linearGradient id="roofSage" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7c7b9"/><stop offset="1" stop-color="#718779"/></linearGradient>
+<linearGradient id="frontSage" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#839b87"/><stop offset="1" stop-color="#456455"/></linearGradient>
+<linearGradient id="sideForest" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#385c48"/><stop offset="1" stop-color="#083324"/></linearGradient>
+<linearGradient id="windowGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".5" stop-color="#e5bd5d"/><stop offset="1" stop-color="#d4af37"/></linearGradient>
+</defs>
+<g class="scene-ground" aria-hidden="true"><ellipse cx="477" cy="550" rx="315" ry="38" fill="#083324" opacity=".17"/><ellipse cx="477" cy="550" rx="205" ry="22" fill="#083324" opacity=".12"/></g>
+<g class="house-tilt">
+<path d="M157 448 648 518 799 435v41L648 559l-491-70Z" fill="#284c3b"/>
+<path d="m124 433 490 71 203-100v30L614 536l-490-70Z" fill="#809784"/>
+<path d="m124 433 203-99 490 70-203 100Z" fill="#a1b39e"/>
+<path d="M170 198 650 268v233L170 432Z" fill="url(#frontSage)"/>
+<path d="m650 268 139-77v233l-139 77Z" fill="url(#sideForest)"/>
+<path d="m144 181 172-95 497 73-163 98Z" fill="url(#roofSage)"/>
+<path d="m144 181 506 76v40l-506-74Z" fill="#9bb09c"/>
+<path d="m650 257 163-98v39l-163 99Z" fill="#5c7863"/>
+<path d="m155 185 495 74 151-91" fill="none" stroke="#d0d9c8" stroke-width="3"/>
+<g transform="matrix(1 .145 0 1 170 221)"><g class="vault-window" data-window-index="0"><rect x="30" y="40" width="95" height="64" rx="9" fill="#132d26" stroke="#4b6557" stroke-width="3"/><g class="window-light"><rect x="30" y="40" width="95" height="64" rx="9" fill="url(#windowGold)"/><path d="M38 52h79" stroke="#fff4cc" stroke-width="3" opacity=".65"/><path d="M77 40v64" stroke="#6d531e" stroke-width="4"/></g></g>
+<g class="vault-window" data-window-index="1"><rect x="143" y="40" width="95" height="64" rx="9" fill="#132d26" stroke="#4b6557" stroke-width="3"/><g class="window-light"><rect x="143" y="40" width="95" height="64" rx="9" fill="url(#windowGold)"/><path d="M151 52h79" stroke="#fff4cc" stroke-width="3" opacity=".65"/><path d="M190 40v64" stroke="#6d531e" stroke-width="4"/></g></g>
+<g class="vault-window" data-window-index="2"><rect x="256" y="40" width="95" height="64" rx="9" fill="#132d26" stroke="#4b6557" stroke-width="3"/><g class="window-light"><rect x="256" y="40" width="95" height="64" rx="9" fill="url(#windowGold)"/><path d="M264 52h79" stroke="#fff4cc" stroke-width="3" opacity=".65"/><path d="M303 40v64" stroke="#6d531e" stroke-width="4"/></g></g>
+<g class="vault-window" data-window-index="3"><rect x="369" y="40" width="84" height="64" rx="9" fill="#132d26" stroke="#4b6557" stroke-width="3"/><g class="window-light"><rect x="369" y="40" width="84" height="64" rx="9" fill="url(#windowGold)"/><path d="M377 52h68" stroke="#fff4cc" stroke-width="3" opacity=".65"/><path d="M411 40v64" stroke="#6d531e" stroke-width="4"/></g></g>
+<g class="vault-window" data-window-index="4"><rect x="143" y="128" width="95" height="64" rx="9" fill="#132d26" stroke="#4b6557" stroke-width="3"/><g class="window-light"><rect x="143" y="128" width="95" height="64" rx="9" fill="url(#windowGold)"/><path d="M151 140h79" stroke="#fff4cc" stroke-width="3" opacity=".65"/><path d="M190 128v64" stroke="#6d531e" stroke-width="4"/></g></g>
+<g class="vault-window" data-window-index="5"><rect x="256" y="128" width="95" height="64" rx="9" fill="#132d26" stroke="#4b6557" stroke-width="3"/><g class="window-light"><rect x="256" y="128" width="95" height="64" rx="9" fill="url(#windowGold)"/><path d="M264 140h79" stroke="#fff4cc" stroke-width="3" opacity=".65"/><path d="M303 128v64" stroke="#6d531e" stroke-width="4"/></g></g>
+<g class="vault-window" data-window-index="6"><rect x="369" y="128" width="84" height="64" rx="9" fill="#132d26" stroke="#4b6557" stroke-width="3"/><g class="window-light"><rect x="369" y="128" width="84" height="64" rx="9" fill="url(#windowGold)"/><path d="M377 140h68" stroke="#fff4cc" stroke-width="3" opacity=".65"/><path d="M411 128v64" stroke="#6d531e" stroke-width="4"/></g></g>
+<rect x="33" y="128" width="91" height="99" rx="11" fill="#143b2b" stroke="#9aad91" stroke-width="3"/>
+<circle cx="78" cy="173" r="25" fill="#264d3b" stroke="#d4af37" stroke-width="2"/>
+<circle cx="78" cy="173" r="13" fill="none" stroke="#d4af37" stroke-width="2"/>
+<path d="M78 156v34m-17-17h34" stroke="#d4af37" stroke-width="3"/>
+<path d="M147 220h307" stroke="#b9c7a7" stroke-width="2"/>
+</g>
+<path d="m680 295 78-43v92l-78 43Z" fill="#132d26" stroke="#718771" stroke-width="3"/>
+<path d="m699 312 42-23m-42 41 42-23" stroke="#d4af37" stroke-width="5"/>
+<path d="M727 174V83" stroke="#345a44" stroke-width="6"/><circle cx="727" cy="79" r="7" fill="#d4af37"/>
+<g aria-hidden="true"><path d="m176 466 425 61" stroke="#c1cfb3" stroke-width="3"/><path d="m612 533 173-87" stroke="#90a585" stroke-width="2"/></g>
+</g></svg>
+<figcaption><span>Example</span> <span id="heroTargetDisplay" data-example="target">₦70,000</span> goal <span class="example-lit-count">· <span data-lit-count>0</span> days saved</span><span class="example-final-count">· <span data-example="daysSaved" data-example-day="7">7</span> days saved</span></figcaption>
+<p class="story-figure-note">A light for every day you log a saving.</p>
+</figure>
+<div class="story-path" aria-label="From goal to progress">
+<article class="story-step" id="problemSection"><span class="step-number" aria-hidden="true">01</span><h2 id="problemTitle">A big goal needs a steady rhythm.</h2><p>Small, regular contributions make the next step easier to see.</p><div class="step-line" aria-hidden="true"><span></span></div></article>
+<article class="story-step" id="breakdownSection"><span class="step-number" aria-hidden="true">02</span><h2 id="breakdownTitle">Give your goal a date.</h2><p>Choose what you're saving for, how much you need and when you want to reach it.</p><p class="example-detail" id="ladderStepTotal">Example: <span class="ladder-amount" data-example="target">₦70,000</span> in <span data-example="duration">70</span> days.</p><div class="step-line" aria-hidden="true"><span></span></div></article>
+<article class="story-step" id="progressSection"><span class="step-number" aria-hidden="true">03</span><h2 id="progressTitle">See what today asks of you.</h2><p>Your remaining amount, divided by the days left, gives you a daily pace.</p><p class="example-detail" id="ladderStepDay">Example: <span class="ladder-amount" data-example="pace">₦1,000</span> / day.</p><div class="step-line" aria-hidden="true"><span></span></div></article>
+<article class="story-step" id="streakSection"><span class="step-number" aria-hidden="true">04</span><h2 id="streakTitle">One day saved. One more light.</h2><p>Log what you saved elsewhere; seven consecutive saved days make a seven-day streak.</p><p class="example-detail">Example: <span id="journeySavedCounter" data-example="saved" data-example-day="7">₦7,000</span> · <span id="journeyPctCounter" data-example="percent" data-example-day="7">10%</span> complete.</p><div class="step-line" aria-hidden="true"><span id="journeyFillBar"></span></div><span id="streakDaysCount" class="sr-only">Example: seven consecutive days saved.</span><span id="streakFlameIcon" hidden aria-hidden="true"></span><span id="milestone100" hidden></span></article>
+</div>
+<div class="story-compat" hidden aria-hidden="true"><span id="ladderStepMonth"><span class="ladder-amount" data-example="monthly"></span></span><span id="ladderStepWeek"><span class="ladder-amount" data-example="weekly"></span></span></div>
+</div>
+<section class="story-trust" id="trustSection" aria-labelledby="trustTitle"><div id="revealSection"><h2 id="trustTitle">Your progress lives here.<br>Your money stays with you.</h2><p id="revealTitle">NairaStreak tracks your savings; it doesn't hold, transfer or automatically debit money.</p><span id="cultureSection" hidden></span></div><div class="trust-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m32 6 22 9v15c0 15-22 28-22 28S10 45 10 30V15Z"/><path d="m21 31 8 8 16-18"/></svg></div></section>
+<section id="simulatorSection" class="story-simulator" aria-labelledby="simTitle"><div class="story-simulator-heading"><h2 id="simTitle">What could your<br>small steps become?</h2><p>Try your amount and deadline, then create your savings goal.</p></div>
       <div class="simulator-box">
         <div class="simulator-grid">
           <div>
             <div class="sim-field">
               <label for="simGoalAmount">Target Amount (₦)</label>
-              <input type="number" id="simGoalAmount" class="sim-input tabular" value="500000" min="1000" step="5000">
+              <input type="number" id="simGoalAmount" class="sim-input tabular" value="70000" min="0.01" step="0.01">
               <div class="sim-presets">
                 <button class="sim-chip" data-amt="250000">₦250k</button>
-                <button class="sim-chip active" data-amt="500000">₦500k</button>
+                <button class="sim-chip" data-amt="500000">₦500k</button>
                 <button class="sim-chip" data-amt="1000000">₦1 Million</button>
                 <button class="sim-chip" data-amt="2000000">₦2 Million</button>
               </div>
@@ -2972,179 +2876,40 @@
               <div class="sim-presets" style="margin-top: 8px;">
                 <button class="sim-chip" data-months="3">3 Months</button>
                 <button class="sim-chip" data-months="6">6 Months</button>
-                <button class="sim-chip active" data-months="12">End of Year</button>
+                <button class="sim-chip active" data-months="12">12 Months</button>
               </div>
             </div>
           </div>
           <div class="sim-output-card">
             <div class="sim-rate-row">
               <span class="sim-rate-label">Required Daily Saving</span>
-              <span class="sim-rate-val tabular" id="simDailyVal">₦1,370</span>
+              <span class="sim-rate-val tabular" id="simDailyVal">—</span>
             </div>
             <div class="sim-rate-row">
               <span class="sim-rate-label">Required Weekly Saving</span>
-              <span class="sim-rate-val tabular" id="simWeeklyVal">₦9,615</span>
+              <span class="sim-rate-val tabular" id="simWeeklyVal">—</span>
             </div>
             <div class="sim-rate-row">
               <span class="sim-rate-label">Required Monthly Saving</span>
-              <span class="sim-rate-val tabular" id="simMonthlyVal">₦41,667</span>
+              <span class="sim-rate-val tabular" id="simMonthlyVal">—</span>
             </div>
             <div class="sim-rate-row">
               <span class="sim-rate-label">Days to Deadline</span>
-              <span class="sim-rate-val tabular" id="simDaysVal">365 days</span>
+              <span class="sim-rate-val tabular" id="simDaysVal">—</span>
             </div>
             <button class="btn-primary" id="simApplyBtn" style="width: 100%; margin-top: 6px;">
-              Apply to My Goal & Start Streak →
+              Create this savings goal
             </button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- 7. PRODUCT REVEAL SECTION -->
-    <section class="story-section" id="revealSection" aria-labelledby="revealTitle">
-      <span class="section-eyebrow">Product Preview</span>
-      <h2 class="section-title" id="revealTitle">This is what consistency actually feels like</h2>
-      <p class="section-lead">A fast, private, distraction-free interface built to make logging your progress take less than 3 seconds.</p>
-      <div class="reveal-preview-wrapper" style="padding: 20px; max-width: 580px; margin: 0 auto;">
-        <!-- Forest Green Hero Card Preview -->
-        <div class="hero-card" style="margin-bottom: 16px;">
-          <div class="hero-top-row">
-            <span class="hero-label">Total saved</span>
-            <span class="hero-status-pill">Example</span>
-          </div>
-          <div class="hero-amount tabular">₦325,000</div>
-          <div class="hero-subtext">of ₦500,000 target · ₦175,000 remaining</div>
-          <div class="hero-progress-track">
-            <div class="hero-progress-fill" style="width: 65%;"></div>
-          </div>
-          <div class="hero-progress-labels">
-            <span>65.0% complete</span>
-            <span class="tabular">140 days left</span>
-          </div>
-          <div class="hero-stats-mobile" style="display: grid; margin-top: 16px; padding-top: 14px;">
-            <div class="h-stat">
-              <div class="h-stat-num tabular">25</div>
-              <div class="h-stat-label">Days saved</div>
-            </div>
-            <div class="h-stat">
-              <div class="h-stat-num tabular">140</div>
-              <div class="h-stat-label">Days left</div>
-            </div>
-            <div class="h-stat">
-              <div class="h-stat-num tabular">14</div>
-              <div class="h-stat-label">Day streak</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7 Days & Quick Action Preview -->
-        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow-sm);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-            <span style="font-size: 14px; font-weight: 700; color: var(--text);">Last 7 days</span>
-            <span style="font-size: 12px; font-weight: 600; color: var(--green-dark);">Pace ₦1,250 / day</span>
-          </div>
-          <div class="week-circles-grid" style="pointer-events: none; margin-bottom: 14px;">
-            <div class="day-col"><div class="day-circle saved"><span class="check-mark"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span></div><span class="day-label-mobile">Mon</span></div>
-            <div class="day-col"><div class="day-circle saved"><span class="check-mark"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span></div><span class="day-label-mobile">Tue</span></div>
-            <div class="day-col"><div class="day-circle saved"><span class="check-mark"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span></div><span class="day-label-mobile">Wed</span></div>
-            <div class="day-col"><div class="day-circle saved"><span class="check-mark"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span></div><span class="day-label-mobile">Thu</span></div>
-            <div class="day-col"><div class="day-circle saved"><span class="check-mark"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span></div><span class="day-label-mobile">Fri</span></div>
-            <div class="day-col"><div class="day-circle saved"><span class="check-mark"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span></div><span class="day-label-mobile">Sat</span></div>
-            <div class="day-col is-today"><div class="day-circle today-pending"><span class="pending-dot"></span></div><span class="day-label-mobile">Today</span></div>
-          </div>
-          <button type="button" class="btn-primary" style="width: 100%; height: 46px; font-size: 14px; pointer-events: none;">
-            <span><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span>
-            <span>I saved ₦1,250 today</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. TRUST & NON-CUSTODIAL GUARANTEE -->
-    <section class="story-section" id="trustSection" aria-labelledby="trustTitle">
-      <div class="trust-banner-card">
-        <span class="section-eyebrow">Non-Custodial Transparency</span>
-        <h2 class="section-title" id="trustTitle">Your money never enters NairaStreak</h2>
-        <p class="section-lead" style="margin-bottom: 0;">
-          We are not a bank, investment platform, or crypto wallet. Your money stays in your personal bank accounts, cooperative, or piggybank. NairaStreak is the psychological habit engine that keeps you disciplined.
-        </p>
-        <div class="trust-points-grid">
-          <div class="trust-point">
-            <span class="trust-point-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 7v5c0 5 9 9 9 9s9-4 9-9V7Z"/></svg></span>
-            <div>
-              <h4>Zero Custody of Funds</h4>
-              <p>NairaStreak cannot deposit, withdraw, transfer, or touch your money. We don't ask for BVN, NIN, or card numbers.</p>
-            </div>
-          </div>
-          <div class="trust-point">
-            <span class="trust-point-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h15l3 3v15H3Zm4 0v6h10V3M7 21v-8h10v8"/></svg></span>
-            <div>
-              <h4>Private & Cloud-Backed</h4>
-              <p>Your goal data is secured by PostgreSQL Row Level Security. Never accessible to any other user.</p>
-            </div>
-          </div>
-          <div class="trust-point">
-            <span class="trust-point-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM6 6l12 12"/></svg></span>
-            <div>
-              <h4>No Loans, No Speculation</h4>
-              <p>We will never try to sell you crypto, payday loans, or high-risk schemes. Our only mission is your personal savings consistency.</p>
-            </div>
-          </div>
-          <div class="trust-point">
-            <span class="trust-point-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5Zm5 3h4"/></svg></span>
-            <div>
-              <h4>Smart Non-Intrusive Habits</h4>
-              <p>In-app reminders notify you at your chosen times while NairaStreak is open. They stop after you log today's progress.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. CULTURAL HERITAGE -->
-    <section class="story-section" id="cultureSection">
-      <div class="heritage-box">
-        <h4>Rooted in the Communal Discipline of Ajo & Esusu</h4>
-        <p>
-          For generations, African households and traders built lasting wealth through the steady, unbroken cadence of traditional target-saving circles. NairaStreak modernizes that communal wisdom into an intimate, private daily habit right on your smartphone.
-        </p>
-      </div>
-    </section>
-
-    <!-- 10. FINAL CLIMAX & CALL TO ACTION -->
-    <section class="story-section" id="finalCtaSection">
-      <div class="final-scene-box">
-        <span class="final-scene-badge">Goal Complete · 100%</span>
-        <div class="final-scene-number tabular">₦500,000 / ₦500,000</div>
-        <p class="final-scene-quote">“Small steps. One streak. Goal complete.”</p>
-        <button class="btn-primary" id="finalStartBtn" style="font-size: 17px; padding: 16px 32px;">
-          Start Your First Streak Now →
-        </button>
-      </div>
-    </section>
-
-    <!-- Landing Footer -->
-    <footer class="landing-footer">
-      <p>
-        Originally created by <strong>Zuokemefa Oyinmiebi Peter</strong> (Learn2earn).<br>
-        Maintained and expanded under <strong><a href="https://github.com/nairastreak-labs" target="_blank" rel="noopener noreferrer">NairaStreak Labs</a></strong>.
-      </p>
-      <p style="font-size: 11px; margin-top: 8px;">
-        NairaStreak Labs provides habit-tracking and goal-planning software. We do not hold, transfer, or manage user funds, nor do we provide financial or investment advice.
-      </p>
-    </footer>
-
-    <!-- Mobile Sticky Floating Action Bar -->
-    <div class="mobile-sticky-bar" id="mobileStickyBar">
-      <div>
-        <span style="font-size: 11px; font-weight: 700; color: var(--green-dark); display: block;">₦500K Target</span>
-        <span style="font-size: 12px; color: var(--muted);">₦1,370 / day step</span>
-      </div>
-      <button class="btn-primary" id="mobileStickyBtn" style="padding: 10px 18px; font-size: 13px;">Start Streak →</button>
-    </div>
-  </div>
-</div>
+<noscript><p>The interactive calculator needs JavaScript. Example: a ₦70,000 goal over 70 days starts at ₦1,000 per day.</p></noscript>
+</section>
+<section class="story-finish" id="finalCtaSection" aria-labelledby="finalStoryTitle"><h2 id="finalStoryTitle">Your next small step starts here.</h2><button type="button" id="finalStartBtn" class="story-primary"><span class="story-button-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>Create my savings goal</button></section>
+<footer class="landing-footer"><a href="#heroSection" class="story-footer-brand">NairaStreak <span>by NairaStreak Labs</span></a><p>Originally created by <strong>Zuokemefa Oyinmiebi Peter</strong> (Learn2earn).<br>Maintained and expanded by NairaStreak Labs.</p><p>Savings planning and tracking. No custody, transfers or financial advice.</p></footer>
+<div id="mobileStickyBar" hidden aria-hidden="true"><button type="button" id="mobileStickyBtn" tabindex="-1">Create my savings goal</button></div>
+</div></main>
 
 <!-- ==========================================================================
      AUTHENTICATION MODAL
@@ -3890,6 +3655,7 @@
 <script src="auth-controls.js"></script>
 <script src="validation.js"></script>
 <script src="ledger-ui.js"></script>
+<script src="landing-story.js"></script>
 <script>
   // ==========================================================================
   // SUPABASE CLIENT INITIALIZATION & CONFIGURATION
@@ -5214,67 +4980,7 @@
   // ==========================================================================
   // SCROLLYTELLING LOGIC & PROGRESS OBSERVER
   // ==========================================================================
-  function updateScrollProgress() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    
-    const bar = document.getElementById('scrollProgressLine');
-    if (bar) bar.style.width = Math.min(100, pct) + '%';
-
-    // Show/hide floating checkpoint pills
-    const storyPills = document.getElementById('storyPills');
-    if (storyPills) {
-      if (scrollTop > 200 && document.getElementById('landingView').offsetParent !== null) {
-        storyPills.classList.add('visible');
-      } else {
-        storyPills.classList.remove('visible');
-      }
-    }
-
-    // Active pill highlighting based on scroll position
-    const sections = [
-      { id: 'heroSection', pill: 'pillGoal' },
-      { id: 'breakdownSection', pill: 'pillBreakdown' },
-      { id: 'streakSection', pill: 'pillStreak' },
-      { id: 'progressSection', pill: 'pillProgress' },
-      { id: 'simulatorSection', pill: 'pillSim' },
-      { id: 'finalCtaSection', pill: 'pillDone' }
-    ];
-
-    sections.forEach(({ id, pill }) => {
-      const el = document.getElementById(id);
-      const p = document.getElementById(pill);
-      if (el && p) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= window.innerHeight * 0.15) {
-          document.querySelectorAll('.story-pill').forEach(x => x.classList.remove('active'));
-          p.classList.add('active');
-        }
-      }
-    });
-
-    // Dynamic Progress Journey Counter simulation
-    const progSec = document.getElementById('progressSection');
-    if (progSec) {
-      const rect = progSec.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        const fraction = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (rect.height + window.innerHeight * 0.5)));
-        const simulatedAmount = Math.round(500000 * Math.max(0.15, fraction));
-        const simPct = NairaStreakCalc.calculateProgress(simulatedAmount, 500000).percent;
-        
-        document.getElementById('journeySavedCounter').textContent = formatNaira(simulatedAmount);
-        document.getElementById('journeyPctCounter').textContent = simPct + '%';
-        document.getElementById('journeyFillBar').style.width = simPct + '%';
-
-        const m100 = document.getElementById('milestone100');
-        if (m100) {
-          if (simPct >= 99) m100.classList.add('unlocked');
-          else m100.classList.remove('unlocked');
-        }
-      }
-    }
-  }
+  function updateScrollProgress() { NairaStreakStory.refresh(); }
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
   // ==========================================================================
@@ -5305,11 +5011,7 @@
     document.getElementById('simMonthlyVal').textContent = NairaStreakCalc.formatNaira(monthly);
     document.getElementById('simDaysVal').textContent = `${days} days`;
 
-    // Dynamic Breakdown Ladder
-    document.getElementById('ladderStepTotal').querySelector('.ladder-amount').textContent = NairaStreakCalc.formatNaira(targetAmt);
-    document.getElementById('ladderStepMonth').querySelector('.ladder-amount').textContent = NairaStreakCalc.formatNaira(monthly);
-    document.getElementById('ladderStepWeek').querySelector('.ladder-amount').textContent = NairaStreakCalc.formatNaira(weekly);
-    document.getElementById('ladderStepDay').querySelector('.ladder-amount').textContent = NairaStreakCalc.formatNaira(daily);
+    // Story example stays separate from the visitor's simulator inputs.
 
     // Save draft goal for onboarding handoff
     try {
@@ -5345,17 +5047,7 @@
   });
 
   // Single Source of Truth for Landing Page Preview Example
-  const PREVIEW_EXAMPLE = {
-    name: '500K Challenge',
-    target: 500000,
-    saved: 325000,
-    daysLeft: 140,
-    daysSaved: 25,
-    streak: 14,
-    get remaining() { return NairaStreakCalc.calculateProgress(this.saved, this.target).remaining; },
-    get percent() { return NairaStreakCalc.calculateProgress(this.saved, this.target).percent; },
-    get dailyPace() { return NairaStreakCalc.calculateDailyContribution(this.target, NairaStreakCalc.addDays(todayStr(), this.daysLeft), this.saved); }
-  };
+  const PREVIEW_EXAMPLE = NairaStreakStory.example;
 
   document.getElementById('simApplyBtn').addEventListener('click', () => {
     if (!validatePlanFields('simGoalAmount', 'simGoalDate')) return;

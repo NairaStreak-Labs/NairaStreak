@@ -111,3 +111,7 @@ API paths and non-GET requests bypass the worker. Newly extracted scripts and CS
 are included in the shell. Node VM tests exercise install, cleanup, bypass and
 fallback behavior. Physical installation and offline browser operation still need
 verification. Cloud writes require connectivity; failed forms offer explicit retry.
+
+The landing-story branch increments the shell to v4 and includes landing-story.js
+and landing-story.css in the exact asset allowlist. Authentication and private
+request bypass rules remain unchanged.

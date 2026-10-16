@@ -1,0 +1,170 @@
+/* Native scroll, inline vector architecture; no font downloads or runtime library. */
+#landingView.landing-story {
+  --story-bg:#dbe4d7; --story-ink:#083324; --story-secondary:#365345;
+  --story-panel:#edf2e9; --story-line:#7b927e; --story-gold:#d4af37;
+  --story-input:#f8faf9; --story-error:#9f2424;
+  color:var(--story-ink); background:var(--story-bg); overflow:clip;
+  font-weight:400; line-height:1.5;
+}
+body.dark #landingView.landing-story {
+  --story-bg:#0d221b; --story-ink:#eef4f0; --story-secondary:#b5c9ba;
+  --story-panel:#1a382b; --story-line:#52765f; --story-input:#132d23; --story-error:#ffb4b4;
+}
+#landingView .landing-wrapper { max-width:none; }
+#landingView .landing-nav {
+  position:absolute; background:transparent; border:0; height:80px; padding-inline:max(24px,calc((100vw - 1240px)/2));
+}
+#landingView .landing-logo { font-weight:600; font-size:19px; color:var(--story-ink); }
+#landingView .landing-nav-center { display:none; }
+#landingView .landing-nav-actions { gap:8px; }
+#landingView .landing-nav button { box-shadow:none; border-radius:30px; min-height:44px; color:var(--story-ink); }
+#landingView .landing-nav .btn-primary { background:var(--story-input); color:var(--story-ink); }
+#landingView .landing-nav .btn-secondary, #landingView .landing-nav .icon-btn { background:transparent; }
+#landingView .nav-user-badge { background:var(--story-panel); color:var(--story-ink); }
+#landingView .story-progress { position:fixed; top:0; left:0; width:100%; height:3px; background:var(--story-gold); transform:scaleX(0); transform-origin:left; z-index:101; }
+#landingView .story-arc { max-width:1320px; margin:auto; padding:100px 40px 64px; display:grid; grid-template-columns:1fr 1.15fr; gap:32px; position:relative; }
+#landingView .story-intro { padding:54px 0 25px; min-height:500px; position:relative; z-index:2; }
+#landingView h1, #landingView .story-simulator-heading h2, #landingView .story-trust h2, #landingView .story-finish h2 {
+  font-family:Georgia,'Times New Roman',serif; font-weight:400; letter-spacing:-.035em; line-height:1.12; text-wrap:balance; color:var(--story-ink);
+}
+#landingView h1 { font-size:clamp(46px,5.1vw,76px); margin:0 0 24px; }
+#landingView h1 em { font-family:inherit; font-weight:400; }
+#landingView .story-intro > p { font-size:18px; color:var(--story-secondary); max-width:30ch; margin-bottom:30px; }
+#landingView .story-primary { display:inline-flex; align-items:center; gap:14px; padding:6px 20px 6px 6px; min-height:56px; background:#f8faf9; color:#083324; border:1px solid #f8faf9; border-radius:12px; font:600 14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; cursor:pointer; text-decoration:none; }
+#landingView .story-primary:hover { transform:translateY(-2px); }
+#landingView .story-button-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:8px; background:#083324; color:#f8faf9; }
+#landingView .story-learn { display:flex; align-items:center; gap:10px; width:fit-content; min-height:44px; margin-top:12px; color:var(--story-secondary); font-size:14px; text-underline-offset:5px; }
+#landingView .story-learn svg { width:16px; height:16px; }
+#landingView .story-visual { position:sticky; top:100px; align-self:start; grid-column:2; grid-row:1 / span 2; height:600px; margin:0 -110px 0 -65px; isolation:isolate; }
+#landingView .vault-house { display:block; width:100%; height:540px; overflow:visible; position:relative; z-index:1; }
+#landingView .scene-backdrop { position:absolute; inset:15% 10% 16%; background:radial-gradient(ellipse at 60% 60%,#d4af3718,transparent 65%); z-index:0; }
+#landingView .house-tilt { transform-origin:50% 50%; transform-box:fill-box; transform:perspective(1100px) rotateX(calc(5deg - var(--story-progress,0)*5deg)) rotateY(calc(-6deg + var(--story-progress,0)*11deg)); }
+#landingView .scene-ground { transform:translateY(calc(var(--story-progress,0)*12px)); }
+#landingView .window-light { opacity:0; transition:opacity .45s ease; }
+#landingView .vault-window.is-lit .window-light { opacity:1; }
+#landingView .story-visual figcaption { position:relative; text-align:center; color:var(--story-secondary); font-size:14px; margin-top:-26px; }
+#landingView .story-visual figcaption > span:first-child { padding:4px 10px; border:1px solid var(--story-line); border-radius:20px; margin-right:8px; }
+#landingView .story-figure-note { text-align:center; font-size:13px; color:var(--story-secondary); margin-top:12px; }
+#landingView .story-path { grid-column:1; display:grid; grid-template-columns:1fr 1fr; gap:14px; position:relative; z-index:2; }
+#landingView .story-step { background:var(--story-panel); border:1px solid var(--story-line); border-radius:12px; padding:22px; position:relative; min-height:250px; scroll-margin-top:90px; }
+@supports (backdrop-filter:blur(8px)) {
+  #landingView .story-step { background:rgba(237,242,233,.6); backdrop-filter:blur(8px); }
+  body.dark #landingView .story-step { background:rgba(26,56,43,.94); }
+}
+#landingView[data-no-glass] .story-step { background:var(--story-panel); backdrop-filter:none; }
+#landingView .step-number { display:block; color:var(--story-secondary); font-size:12px; letter-spacing:.04em; margin-bottom:22px; font-variant-numeric:tabular-nums; }
+#landingView .story-step h2 { font:500 20px/1.2 Georgia,'Times New Roman',serif; color:var(--story-ink); margin-bottom:12px; letter-spacing:-.02em; }
+#landingView .story-step p { font-size:14px; color:var(--story-secondary); }
+#landingView .story-step .example-detail { color:var(--story-ink); font-size:12px; margin-top:14px; font-variant-numeric:tabular-nums; }
+#landingView .step-line { position:absolute; bottom:12px; left:22px; right:22px; height:1px; background:var(--story-line); }
+#landingView .step-line span { display:block; height:2px; width:100%; background:var(--story-gold); opacity:0; transform:scaleX(0); transform-origin:left; transition:opacity .35s,transform .35s; }
+#landingView .story-step.is-active .step-line span { opacity:1; transform:scaleX(1); }
+#landingView .story-trust { max-width:1240px; padding:56px 40px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:40px; border-top:1px solid var(--story-line); }
+#landingView .story-trust h2 { font-size:clamp(30px,3vw,42px); margin-bottom:16px; }
+#landingView .story-trust p { font-size:16px; color:var(--story-secondary); max-width:58ch; }
+#landingView .trust-mark { color:var(--story-ink); padding:26px; border:1px solid var(--story-line); border-radius:50%; }
+#landingView .story-simulator { max-width:1240px; padding:60px 40px 30px; margin:auto; display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:start; }
+#landingView .story-simulator-heading h2 { font-size:clamp(34px,3.8vw,50px); margin:0 0 20px; }
+#landingView .story-simulator-heading p { color:var(--story-secondary); font-size:16px; max-width:30ch; }
+#landingView .simulator-box { background:var(--story-panel); border:1px solid var(--story-line); border-radius:16px; padding:24px; box-shadow:none; }
+#landingView .simulator-grid { display:grid; grid-template-columns:1fr; gap:22px; }
+#landingView .sim-field { margin-bottom:20px; }
+#landingView .sim-field:last-child { margin-bottom:0; }
+#landingView .sim-field label { color:var(--story-ink); font-size:14px; }
+#landingView .sim-input { background:var(--story-input); border:1px solid var(--story-line); color:var(--story-ink); font-size:16px; padding:12px; min-height:48px; border-radius:8px; width:100%; }
+#landingView .sim-presets { display:flex; flex-wrap:wrap; gap:6px; }
+#landingView .sim-chip { background:var(--story-input); color:var(--story-ink); border:1px solid var(--story-line); border-radius:6px; padding:8px; min-height:44px; flex:1; white-space:nowrap; }
+#landingView .sim-chip.active { background:#083324; color:#f8faf9; border-color:#083324; }
+#landingView .sim-output-card { background:transparent; padding:0; border:0; border-radius:0; }
+#landingView .sim-rate-row { border-bottom:1px solid var(--story-line); padding:9px 0; }
+#landingView .sim-rate-label { color:var(--story-secondary); font-size:13px; }
+#landingView .sim-rate-val { color:var(--story-ink); font-size:18px; font-weight:600; }
+#landingView #simApplyBtn { background:#083324; color:#f8faf9; box-shadow:none; min-height:48px; border-radius:8px; }
+body.dark #landingView #simApplyBtn { background:#f8faf9; color:#083324; }
+#landingView .field-error { color:var(--story-error); }
+#landingView .story-finish { display:flex; align-items:center; justify-content:space-between; gap:24px; max-width:1240px; margin:auto; padding:40px; }
+#landingView .story-finish h2 { font-size:32px; max-width:24ch; }
+#landingView .landing-footer { background:var(--story-bg); border-top:1px solid var(--story-line); display:flex; justify-content:space-between; gap:24px; align-items:start; text-align:left; padding:30px max(24px,calc((100vw - 1160px)/2)); color:var(--story-secondary); }
+#landingView .landing-footer p { font-size:11px; max-width:37ch; color:var(--story-secondary); }
+#landingView .story-footer-brand { color:var(--story-ink); font-size:19px; text-decoration:none; min-height:44px; }
+#landingView .story-footer-brand span { display:block; font-size:12px; color:var(--story-secondary); }
+#landingView :focus-visible { outline:3px solid var(--story-ink); outline-offset:4px; }
+#landingView [hidden], #mobileStickyBar[hidden] { display:none !important; }
+@supports (animation-timeline:view()) {
+  #landingView .story-arc { view-timeline-name:--savings-story; view-timeline-axis:block; }
+  #landingView .house-tilt { animation:house-turn linear both; animation-timeline:--savings-story; animation-range:contain 0% contain 100%; }
+  #landingView .scene-ground { animation:ground-drift linear both; animation-timeline:--savings-story; animation-range:contain 0% contain 100%; }
+  #landingView .scene-backdrop { animation:halo-drift linear both; animation-timeline:--savings-story; animation-range:contain 0% contain 100%; }
+}
+@keyframes house-turn { from {transform:perspective(1100px) rotateX(5deg) rotateY(-6deg) translateY(0)} to {transform:perspective(1100px) rotateX(0deg) rotateY(5deg) translateY(-12px)} }
+@keyframes ground-drift { from {transform:translateY(0);opacity:.85} to {transform:translateY(12px);opacity:1} }
+@keyframes halo-drift { from {transform:translateX(-12px)} to {transform:translateX(12px)} }
+@media (max-width:1023px) {
+  #landingView .story-arc { padding-inline:24px; grid-template-columns:1fr 1fr; gap:16px; }
+  #landingView .story-intro { min-height:440px; padding-top:40px; }
+  #landingView h1 { font-size:52px; }
+  #landingView .story-visual { margin-inline:-80px; height:500px; }
+  #landingView .vault-house { height:440px; }
+  #landingView .story-path { grid-column:1/-1; grid-template-columns:repeat(4,1fr); }
+  #landingView .story-step { padding:16px; min-height:280px; }
+  #landingView .story-simulator { gap:28px; padding-inline:24px; }
+}
+@media (max-width:767px) {
+  #landingView .landing-nav { height:72px; padding:0 18px; gap:4px; }
+  #landingView .landing-logo { font-size:16px; }
+  #landingView .landing-nav-actions { gap:3px; }
+  #landingView .landing-nav button { font-size:12px !important; padding-inline:8px !important; }
+  #landingView .story-arc { display:flex; flex-direction:column; gap:0; padding:88px 20px 32px; }
+  #landingView .story-intro { min-height:0; padding:24px 0 0; }
+  #landingView h1 { font-size:48px; margin-bottom:18px; }
+  #landingView .story-intro > p { font-size:16px; max-width:32ch; margin-bottom:22px; }
+  #landingView .story-primary { min-height:54px; }
+  #landingView .story-learn { margin-top:6px; }
+  #landingView .story-visual { position:relative; top:auto; margin:-10px -45px 24px; height:310px; }
+  #landingView .vault-house { height:300px; }
+  #landingView .story-visual figcaption { margin-top:-27px; font-size:12px; }
+  #landingView .story-figure-note { font-size:12px; margin-top:8px; }
+  #landingView .story-path { grid-template-columns:1fr 1fr; gap:10px; }
+  #landingView .story-step { padding:18px 14px 26px; min-height:220px; }
+  #landingView .step-number { margin-bottom:16px; }
+  #landingView .story-step h2 { font-size:20px; }
+  #landingView .story-step p { font-size:13px; }
+  #landingView .story-step .example-detail { font-size:12px; }
+  #landingView .step-line { left:14px; right:14px; }
+  #landingView .story-trust { padding:32px 20px; gap:16px; }
+  #landingView .story-trust h2 { font-size:30px; }
+  #landingView .story-trust p { font-size:14px; }
+  #landingView .trust-mark { display:none; }
+  #landingView .story-simulator { display:block; padding:32px 20px 0; }
+  #landingView .story-simulator-heading h2 { font-size:36px; margin-bottom:14px; }
+  #landingView .story-simulator-heading p { max-width:36ch; margin-bottom:24px; font-size:14px; }
+  #landingView .simulator-box { padding:18px; }
+  #landingView .simulator-grid { gap:14px; }
+  #landingView .sim-field { margin-bottom:16px; }
+  #landingView .sim-chip { font-size:11px; padding-inline:5px; }
+  #landingView .story-finish { padding:32px 20px; display:block; }
+  #landingView .story-finish h2 { font-size:30px; margin-bottom:20px; }
+  #landingView .landing-footer { display:block; padding:24px 20px; }
+  #landingView .landing-footer p { margin-top:16px; max-width:45ch; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #landingView .house-tilt, #landingView .scene-ground, #landingView .scene-backdrop { animation:none !important; transform:none !important; }
+  #landingView .window-light, #landingView .step-line span { opacity:1; transform:none; transition:none; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  #landingView .story-step { background:var(--story-panel); backdrop-filter:none; }
+}
+/* The inherited app styles use a flex header; the editorial hero is a text stack. */
+#landingView .story-intro { display:block; }
+#landingView .story-step .ladder-amount { font:inherit; color:inherit; }
+#landingView .landing-logo { min-height:44px; }
+#landingView .story-footer-brand { display:block; }
+#landingView .example-final-count { display:none; }
+@media (prefers-reduced-motion:reduce) {
+  #landingView .example-lit-count { display:none; }
+  #landingView .example-final-count { display:inline; }
+}
+body.dark #landingView[data-no-glass] .story-step { background:var(--story-panel); backdrop-filter:none; }
+@media (prefers-reduced-transparency:reduce) {
+  body.dark #landingView .story-step { background:var(--story-panel); backdrop-filter:none; }
+}

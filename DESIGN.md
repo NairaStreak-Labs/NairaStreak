@@ -372,3 +372,14 @@ Use amber-text #b45309 on light surfaces and #fbbf24 on dark surfaces; amber
 a gradient ending in low-contrast emerald. The mint auth story panel retains
 forest text in dark mode. `tests/contrast.test.cjs` computes representative
 foreground/background ratios; this is not a full rendered-page accessibility audit.
+
+## Scroll-story landing surface
+The landing-only `landing-story.css` adds a sage canvas (#dbe4d7) with forest
+headings (#083324), secondary text (#365345) and warm gold (#d4af37) decorative
+window light. Its separate dark surface is #0d221b with #eef4f0 text and #b5c9ba
+secondary text. System Georgia supplies editorial serif headlines; app UI keeps
+its native sans-serif stack. No font host or package is added. One inline SVG
+vault-house represents logged days, not custody. Textual Example labels explain
+its seven-window first-week illustration. Native scroll timelines animate only
+transform/opacity; reduced motion uses a static lit illustration. See
+`docs/LANDING_STORY_REPORT.md` for measured contrast, dimensions and limitations.

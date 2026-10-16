@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nairastreak-shell-v3';
-const ASSETS = ['./', './index.html', './config.js', './calculations.js', './ledger.js',
+const CACHE_NAME = 'nairastreak-shell-v4';
+const ASSETS = ['./', './index.html', './landing-story.js', './landing-story.css', './config.js', './calculations.js', './ledger.js',
   './legacy-data.js', './icons.js', './ledger-ui.js', './validation.js', './auth-controls.js',
   './install-controls.js', './sidebar-controls.js', './stabilize.css', './manifest.json',
   './logo.svg', './icon-192.png', './icon-512.png'];

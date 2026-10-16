@@ -138,3 +138,10 @@ by unavailable or timing-out tooling downloads; no live Supabase or deployment
 checks ran. SQL is written only. Multi-goal is approved for Web V1 but was not
 implemented. Production is https://nairastreak.vercel.app. The maintainer must
 review/apply SQL, finish browser/secret verification, push and redeploy.
+
+## Scroll-story landing branch
+`feat/landing-story` implements the native SVG/CSS vault-house story. It is local
+only: no push or deployment. See docs/LANDING_STORY_REPORT.md for copy, inventory,
+measured size/height, contrast and verification. Final checks: 24 Node tests and
+10 Chrome CDP width/theme combinations; 30 screenshots. Real-device performance,
+Safari/Firefox, Playwright/axe and the live authenticated journey remain unverified.

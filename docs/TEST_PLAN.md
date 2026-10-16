@@ -113,3 +113,18 @@ This test sequence must pass unconditionally before any code is tagged for relea
   requested browser journey and accessibility audits; no runtime dependency added.
 - Screenshots and reports stay in ignored `qa-report/`. Package cache and browser
   downloads stay in ignored `scratch/`. See STABILIZE_REPORT.md for actual results.
+
+## Landing-story checks without browser packages
+`npm run test:landing:browser` uses installed Chrome's localhost debugging protocol
+and Node's built-in WebSocket implementation; it does not claim a Playwright run.
+Start `node scripts/serve-test.cjs`, then an isolated Chrome instance with
+`--headless=new --no-sandbox --disable-dev-shm-usage --disable-background-networking
+--disable-component-update --disable-sync --no-first-run --disable-default-apps
+--disable-extensions --disable-gpu --disable-crash-reporter
+--user-data-dir=./scratch/landing-chrome --remote-debugging-port=9222 about:blank`.
+The harness blocks non-local page requests. It checks five widths x both themes,
+captures top/middle/end screenshots, tests existing CTA/auth/simulator bindings,
+control geometry, reduced motion, opaque glass fallback, contrast, static no-JS
+content, keyboard focus and native PageDown scrolling. Artifacts stay in qa-report/.
+Use a dedicated test browser profile, never a profile holding real user sessions.
+GPU-disabled desktop emulation cannot establish physical-phone 60 fps performance.

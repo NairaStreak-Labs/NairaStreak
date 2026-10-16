@@ -63,5 +63,6 @@
     "data-months=\"3\"",
     "data-months=\"6\"",
     "data-months=\"12\""
-  ]
+  ],
+  "cspWithoutHashes": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 }
